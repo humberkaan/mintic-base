@@ -7,6 +7,12 @@ from mintic.eda.reto_progra_1 import (
     handle_outliers,
     plot_missing
 )
+from mintic.ensemble.random_forest import (
+    bootstrap_sample,
+    build_id3_tree,
+    build_random_forest,
+    predict_ensemble
+)
 
 DATASET_PATH = "data/sample_dataset.csv"
 
