@@ -1,5 +1,5 @@
 ##cola humberto Medina Reto de Programacion 1
-import numpy as np, pandas as pd, matplotlib, seaborn # type: ignore
+import numpy as np, pandas as pd, matplotlib as plt, seaborn # type: ignore
 def impute_missing(data, strategy='mean', columns=None):
     resul= data.copy()
     for column in columns:
@@ -58,7 +58,7 @@ def detect_outliers(data, method='iqr', threshold=1.5):
 
 def handle_outliers(data, method='iqr',action='trim', threshold=1.5):
     resul = data.copy()
-    
+
     if action == "trim":
         outliers = detect_outliers(data, method, threshold)
         resul = resul[~outliers.any(axis=1)]
@@ -97,6 +97,12 @@ def handle_outliers(data, method='iqr',action='trim', threshold=1.5):
 
     return resul
 def plot_missing(data):
+    missing = data.isna().sum()
 
-    return 
-
+    plt.bar(missing.index, missing.values)
+    plt.xlabel("Columnas")
+    plt.ylabel("Cantidad de datos faltantes")
+    plt.title("Datos faltantes por columna")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.show()
