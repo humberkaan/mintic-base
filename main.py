@@ -1,6 +1,13 @@
 """Script ejecutor básico del proyecto mintic-base."""
 import pandas as pd
 
+from mintic.eda.reto_progra_1 import (
+    impute_missing,
+    detect_outliers,
+    handle_outliers,
+    plot_missing
+)
+
 DATASET_PATH = "data/sample_dataset.csv"
 
 

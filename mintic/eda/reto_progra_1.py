@@ -1,5 +1,5 @@
 ##cola humberto Medina Reto de Programacion 1
-import numpy as np, pandas as pd, matplotlib as plt, seaborn # type: ignore
+import numpy as np, pandas as pd, matplotlib as plt
 def impute_missing(data, strategy='mean', columns=None):
     resul= data.copy()
     for column in columns:
