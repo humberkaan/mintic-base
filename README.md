@@ -1,7 +1,8 @@
 # mintic-base
 
 Plantilla base del curso de Minería de Datos
-
+Humberto Medina Verduzco
+humberkaan@gmail.com
 **Pineda Lab**
 **ENES Morelia, UNAM**
 
