@@ -13,7 +13,12 @@ from mintic.ensemble.random_forest import (
     build_random_forest,
     predict_ensemble
 )
-
+from mintic.kmeans.reto_progra_3 import (
+    create_kmeans,
+    kmeans_fit,
+    inertia,
+    elbow
+)
 DATASET_PATH = "data/sample_dataset.csv"
 
 
@@ -25,6 +30,4 @@ def load_dataset(path: str = DATASET_PATH) -> pd.DataFrame:
 if __name__ == "__main__":
     df = load_dataset()
     print(df.head())
-
-    # TODO(alumno): importar el subpaquete de mintic que desee probar, p. ej.:
-    # from mintic.kmeans import KMeansClustering
+    
