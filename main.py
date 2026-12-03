@@ -1,7 +1,12 @@
 """Script ejecutor básico del proyecto mintic-base."""
 
+from pathlib import Path
+
 import pandas as pd
 import matplotlib.pyplot as plt
+
+from mintic.apriori.reto_progra_4 import load_transactions, apriori
+from mintic.apriori.reglas import generate_rules, plot_rules
 
 from mintic.eda.reto_progra_1 import (
     impute_missing,
@@ -31,7 +36,7 @@ def load_dataset(path: str = DATASET_PATH) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-if __name__ == "__main__":
+def ejecutar_reto_3():
     df = load_dataset()
     print(df.head())
 
@@ -66,3 +71,16 @@ if __name__ == "__main__":
 
     plt.savefig("metodo_del_codo.png", dpi=300)
     plt.show()
+
+
+if __name__ == "__main__":
+    ruta = Path(__file__).resolve().parent / "data" / "groceries.csv"
+    tickets = load_transactions(ruta)
+
+    # El 2 % exige al menos 197 tickets y permite encontrar compras en conjunto.
+    frecuentes = apriori(tickets, min_support=0.02, verbose=True)
+
+    # El consecuente aparece en al menos la mitad de los tickets con el antecedente.
+    reglas = generate_rules(frecuentes, min_confidence=0.5)
+    print(reglas)
+    plot_rules(reglas)

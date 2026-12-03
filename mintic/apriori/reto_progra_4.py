@@ -62,10 +62,13 @@ def apriori(transactions, min_support=0.05, max_len=None, verbose=False):
             for segundo in grupos[i + 1:]:
                 nuevo = primero | segundo
                 if len(nuevo) == k + 1:
-                    if nuevo - {producto} not in frecuentes:
+                    valido = True
+                    for producto in nuevo:
+                        if nuevo - {producto} not in frecuentes:
+                            valido = False
                             break
-                else:
-                    candidatos.add(nuevo)
+                    if valido:
+                        candidatos.add(nuevo)
         k += 1
 
     tabla = pd.DataFrame(filas, columns=["itemsets", "support"])
